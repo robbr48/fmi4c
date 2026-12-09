@@ -988,7 +988,7 @@ bool parseModelDescriptionFmi3(fmuHandle *fmu)
         parseBooleanAttributeEzXml(cosimElement, "canBeInstantiatedOnlyOncePerProcess",     &fmu->fmi3.cs.canBeInstantiatedOnlyOncePerProcess);
         parseBooleanAttributeEzXml(cosimElement, "canGetAndSetFMUState",                    &fmu->fmi3.cs.canGetAndSetFMUState);
         parseBooleanAttributeEzXml(cosimElement, "canSerializeFMUState",                    &fmu->fmi3.cs.canSerializeFMUState);
-        parseBooleanAttributeEzXml(cosimElement, "providesDirectionalDerivative",           &fmu->fmi3.cs.providesDirectionalDerivative);
+        parseBooleanAttributeEzXml(cosimElement, "providesDirectionalDerivatives",          &fmu->fmi3.cs.providesDirectionalDerivative);
         parseBooleanAttributeEzXml(cosimElement, "providesAdjointDerivatives",              &fmu->fmi3.cs.providesAdjointDerivatives);
         parseBooleanAttributeEzXml(cosimElement, "providesPerElementDependencies",          &fmu->fmi3.cs.providesPerElementDependencies);
         parseInt32AttributeEzXml(cosimElement,   "maxOutputDerivativeOrder",                &fmu->fmi3.cs.maxOutputDerivativeOrder);
@@ -1010,7 +1010,7 @@ bool parseModelDescriptionFmi3(fmuHandle *fmu)
         parseBooleanAttributeEzXml(modelExchangeElement, "canBeInstantiatedOnlyOncePerProcess", &fmu->fmi3.me.canBeInstantiatedOnlyOncePerProcess);
         parseBooleanAttributeEzXml(modelExchangeElement, "canGetAndSetFMUState",                &fmu->fmi3.me.canGetAndSetFMUState);
         parseBooleanAttributeEzXml(modelExchangeElement, "canSerializeFMUState",                &fmu->fmi3.me.canSerializeFMUState);
-        parseBooleanAttributeEzXml(modelExchangeElement, "providesDirectionalDerivative",       &fmu->fmi3.me.providesDirectionalDerivative);
+        parseBooleanAttributeEzXml(modelExchangeElement, "providesDirectionalDerivatives",      &fmu->fmi3.me.providesDirectionalDerivative);
         parseBooleanAttributeEzXml(modelExchangeElement, "providesAdjointDerivatives",          &fmu->fmi3.me.providesAdjointDerivatives);
         parseBooleanAttributeEzXml(modelExchangeElement, "providesPerElementDependencies",      &fmu->fmi3.me.providesPerElementDependencies);
         parseBooleanAttributeEzXml(modelExchangeElement, "needsCompletedIntegratorStep",        &fmu->fmi3.me.needsCompletedIntegratorStep);
@@ -1025,7 +1025,7 @@ bool parseModelDescriptionFmi3(fmuHandle *fmu)
         parseBooleanAttributeEzXml(scheduledExecutionElement, "canBeInstantiatedOnlyOncePerProcess",    &fmu->fmi3.se.canBeInstantiatedOnlyOncePerProcess);
         parseBooleanAttributeEzXml(scheduledExecutionElement, "canGetAndSetFMUState",                   &fmu->fmi3.se.canGetAndSetFMUState);
         parseBooleanAttributeEzXml(scheduledExecutionElement, "canSerializeFMUState",                   &fmu->fmi3.se.canSerializeFMUState);
-        parseBooleanAttributeEzXml(scheduledExecutionElement, "providesDirectionalDerivative",          &fmu->fmi3.se.providesDirectionalDerivative);
+        parseBooleanAttributeEzXml(scheduledExecutionElement, "providesDirectionalDerivatives",         &fmu->fmi3.se.providesDirectionalDerivative);
         parseBooleanAttributeEzXml(scheduledExecutionElement, "providesAdjointDerivatives",             &fmu->fmi3.se.providesAdjointDerivatives);
         parseBooleanAttributeEzXml(scheduledExecutionElement, "providesPerElementDependencies",         &fmu->fmi3.se.providesPerElementDependencies);
     }
