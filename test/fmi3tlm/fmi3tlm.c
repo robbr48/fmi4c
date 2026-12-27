@@ -86,7 +86,7 @@ int rhs(realtype t, FMIC_N_Vector yy, FMIC_N_Vector yp, void *user_data)
 }
 
 
-const char* fmi3GetVersion()
+const char* fmi3GetVersion(void)
 {
     return fmi3Version;
 }

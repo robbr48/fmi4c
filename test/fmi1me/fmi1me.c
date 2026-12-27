@@ -21,11 +21,11 @@ typedef struct {
 } fmuContext;
 
 
-DllExport const char* fmiGetModelTypesPlatform() {
+DllExport const char* fmiGetModelTypesPlatform(void) {
     return fmiModelTypesPlatform;
 }
 
-DllExport const char* fmiGetVersion() {
+DllExport const char* fmiGetVersion(void) {
     return fmiVersion;
 }
 
@@ -237,6 +237,7 @@ DllExport fmiStatus fmiGetNominalContinuousStates(fmiComponent c, fmiReal x_nomi
 
 DllExport fmiStatus fmiGetStateValueReferences(fmiComponent c, fmiValueReference vrx[], size_t nx)
 {
+    UNUSED(c);
     if(nx > 0) {
         vrx[0] = VR_X;
         return fmiOK;

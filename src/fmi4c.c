@@ -4495,7 +4495,7 @@ const char* generateTempPath(const char *instanceName)
      char unzipLocationTemp[FILENAME_MAX] = {0};
 
      bool instanceNameIsAlphaNumeric = true;
-     for(int i=0; i<strlen(instanceName); ++i) {
+     for(size_t i=0; i<strlen(instanceName); ++i) {
          if(!isalnum(instanceName[i])) {
              instanceNameIsAlphaNumeric = false;
          }
@@ -4571,6 +4571,7 @@ const char* generateTempPath(const char *instanceName)
 
 bool unzipFmu(const char* fmufile, const char* instanceName, const char* unzipLocation)
 {
+    UNUSED(instanceName);
     char cwd[FILENAME_MAX];
  #ifdef _WIN32
      _getcwd(cwd, sizeof(char)*FILENAME_MAX);
@@ -5679,7 +5680,7 @@ void fmi3_getFloat64Type(fmuHandle *fmu,
                         double *max,
                         double *nominal)
 {
-    for(int i=0; i<fmu->fmi3.numberOfFloat64Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfFloat64Types; ++i) {
         if(!strcmp(fmu->fmi3.float64Types[i].name, name)) {
             *description = fmu->fmi3.float64Types[i].description;
             *quantity= fmu->fmi3.float64Types[i].quantity;
@@ -5706,7 +5707,7 @@ void fmi3_getFloat32Type(fmuHandle *fmu,
                         float *max,
                         float *nominal)
 {
-    for(int i=0; i<fmu->fmi3.numberOfFloat32Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfFloat32Types; ++i) {
         if(!strcmp(fmu->fmi3.float32Types[i].name, name)) {
             *description = fmu->fmi3.float32Types[i].description;
             *quantity= fmu->fmi3.float32Types[i].quantity;
@@ -5728,7 +5729,7 @@ void fmi3_getInt64Type(fmuHandle *fmu,
                       int64_t *min,
                       int64_t *max)
 {
-    for(int i=0; i<fmu->fmi3.numberOfInt64Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfInt64Types; ++i) {
         if(!strcmp(fmu->fmi3.int64Types[i].name, name)) {
             *description = fmu->fmi3.int64Types[i].description;
             *quantity= fmu->fmi3.int64Types[i].quantity;
@@ -5745,7 +5746,7 @@ void fmi3_getInt32Type(fmuHandle *fmu,
                       int32_t *min,
                       int32_t *max)
 {
-    for(int i=0; i<fmu->fmi3.numberOfInt32Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfInt32Types; ++i) {
         if(!strcmp(fmu->fmi3.int32Types[i].name, name)) {
             *description = fmu->fmi3.int32Types[i].description;
             *quantity= fmu->fmi3.int32Types[i].quantity;
@@ -5762,7 +5763,7 @@ void fmi3_getInt16Type(fmuHandle *fmu,
                       int16_t *min,
                       int16_t *max)
 {
-    for(int i=0; i<fmu->fmi3.numberOfInt16Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfInt16Types; ++i) {
         if(!strcmp(fmu->fmi3.int16Types[i].name, name)) {
             *description = fmu->fmi3.int16Types[i].description;
             *quantity= fmu->fmi3.int16Types[i].quantity;
@@ -5779,7 +5780,7 @@ void fmi3_getInt8Type(fmuHandle *fmu,
                       int8_t *min,
                       int8_t *max)
 {
-    for(int i=0; i<fmu->fmi3.numberOfInt8Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfInt8Types; ++i) {
         if(!strcmp(fmu->fmi3.int8Types[i].name, name)) {
             *description = fmu->fmi3.int8Types[i].description;
             *quantity= fmu->fmi3.int8Types[i].quantity;
@@ -5796,7 +5797,7 @@ void fmi3_getUInt64Type(fmuHandle *fmu,
                       uint64_t *min,
                       uint64_t *max)
 {
-    for(int i=0; i<fmu->fmi3.numberOfUInt64Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfUInt64Types; ++i) {
         if(!strcmp(fmu->fmi3.uint64Types[i].name, name)) {
             *description = fmu->fmi3.uint64Types[i].description;
             *quantity= fmu->fmi3.uint64Types[i].quantity;
@@ -5813,7 +5814,7 @@ void fmi3_getUInt32Type(fmuHandle *fmu,
                       uint32_t *min,
                       uint32_t *max)
 {
-    for(int i=0; i<fmu->fmi3.numberOfUInt32Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfUInt32Types; ++i) {
         if(!strcmp(fmu->fmi3.uint32Types[i].name, name)) {
             *description = fmu->fmi3.uint32Types[i].description;
             *quantity= fmu->fmi3.uint32Types[i].quantity;
@@ -5830,7 +5831,7 @@ void fmi3_getUInt16Type(fmuHandle *fmu,
                       uint16_t *min,
                       uint16_t *max)
 {
-    for(int i=0; i<fmu->fmi3.numberOfUInt16Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfUInt16Types; ++i) {
         if(!strcmp(fmu->fmi3.uint16Types[i].name, name)) {
             *description = fmu->fmi3.uint16Types[i].description;
             *quantity= fmu->fmi3.uint16Types[i].quantity;
@@ -5847,7 +5848,7 @@ void fmi3_getUInt8Type(fmuHandle *fmu,
                       uint8_t *min,
                       uint8_t *max)
 {
-    for(int i=0; i<fmu->fmi3.numberOfUInt8Types; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfUInt8Types; ++i) {
         if(!strcmp(fmu->fmi3.uint8Types[i].name, name)) {
             *description = fmu->fmi3.uint8Types[i].description;
             *quantity= fmu->fmi3.uint8Types[i].quantity;
@@ -5861,7 +5862,7 @@ void fmi3_getBooleanType(fmuHandle *fmu,
                       const char *name,
                       const char **description)
 {
-    for(int i=0; i<fmu->fmi3.numberOfBooleanTypes; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfBooleanTypes; ++i) {
         if(!strcmp(fmu->fmi3.booleanTypes[i].name, name)) {
             *description = fmu->fmi3.booleanTypes[i].description;
         }
@@ -5872,7 +5873,7 @@ void fmi3_getStringType(fmuHandle *fmu,
                       const char *name,
                       const char **description)
 {
-    for(int i=0; i<fmu->fmi3.numberOfStringTypes; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfStringTypes; ++i) {
         if(!strcmp(fmu->fmi3.stringTypes[i].name, name)) {
             *description = fmu->fmi3.stringTypes[i].description;
         }
@@ -5885,7 +5886,7 @@ void fmi3_getBinaryType(fmuHandle *fmu,
                        const char **mimeType,
                        uint32_t *maxSize)
 {
-    for(int i=0; i<fmu->fmi3.numberOfBinaryTypes; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfBinaryTypes; ++i) {
         if(!strcmp(fmu->fmi3.binaryTypes[i].name, name)) {
             *description = fmu->fmi3.binaryTypes[i].description;
             *mimeType = fmu->fmi3.binaryTypes[i].mimeType;
@@ -5902,7 +5903,8 @@ void fmi3_getEnumerationType(fmuHandle *fmu,
                             int64_t *max,
                             int *numberOfItems)
 {
-    for(int i=0; i<fmu->fmi3.numberOfEnumerationTypes; ++i) {
+    UNUSED(numberOfItems);
+    for(size_t i=0; i<fmu->fmi3.numberOfEnumerationTypes; ++i) {
         if(!strcmp(fmu->fmi3.enumTypes[i].name, name)) {
             *description = fmu->fmi3.enumTypes[i].description;
             *quantity = fmu->fmi3.enumTypes[i].quantity;
@@ -5926,7 +5928,7 @@ void fmi3_getClockType(fmuHandle *fmu,
                       uint64_t *intervalCounter,
                       uint64_t *shiftCounter)
 {
-    for(int i=0; i<fmu->fmi3.numberOfClockTypes; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfClockTypes; ++i) {
         if(!strcmp(fmu->fmi3.clockTypes[i].name, name)) {
             *description = fmu->fmi3.clockTypes[i].description;
             *canBeDeactivated = fmu->fmi3.clockTypes[i].canBeDeactivated;
@@ -5944,9 +5946,9 @@ void fmi3_getClockType(fmuHandle *fmu,
 
 void fmi3_getEnumerationItem(fmuHandle *fmu, const char *typeName, int itemId, const char **itemName, int64_t *value, const char **description)
 {
-    for(int i=0; i<fmu->fmi3.numberOfEnumerationTypes; ++i) {
+    for(size_t i=0; i<fmu->fmi3.numberOfEnumerationTypes; ++i) {
         if(!strcmp(fmu->fmi3.enumTypes[i].name, typeName)) {
-            if(i < fmu->fmi3.enumTypes[i].numberOfItems) {
+            if(itemId >= 0 && itemId < fmu->fmi3.enumTypes[i].numberOfItems) {
                 *itemName = fmu->fmi3.enumTypes[i].items[itemId].name;
                 *value = fmu->fmi3.enumTypes[i].items[itemId].value;
                 *description = fmu->fmi3.enumTypes[i].items[itemId].description;
