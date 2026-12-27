@@ -14,17 +14,19 @@
 #include <stdio.h>
 
 fmi1Status STDCALL placeholder(fmi1Component component, fmi1Boolean x) {
+    UNUSED(component);
+    UNUSED(x);
     return fmi1Error;
 }
 
 #define NOT_IMPLEMENTED(FUNCNAME) printf("Function \"%s\" is not provided by this FMU.\n",#FUNCNAME);
 
-const char* STDCALL placeholder_fmiGetVersion() {
+const char* STDCALL placeholder_fmiGetVersion(void) {
     NOT_IMPLEMENTED(fmiGetVersion);
     return NULL;
 }
 
-const char* STDCALL placeholder_fmiGetTypesPlatform() {
+const char* STDCALL placeholder_fmiGetTypesPlatform(void) {
     NOT_IMPLEMENTED(fmiGetTypesPlatform);
     return NULL;
 }
@@ -243,7 +245,7 @@ fmi1Status STDCALL placeholder_fmiGetStringStatus(fmi1Component *component, cons
     return fmi1Error;
 }
 
-const char* STDCALL placeholder_fmiGetModelTypesPlatform() {
+const char* STDCALL placeholder_fmiGetModelTypesPlatform(void) {
     NOT_IMPLEMENTED(fmiGetModelTypesPlatform);
     return NULL;
 }
@@ -813,7 +815,7 @@ fmi2Status STDCALL placeholder_fmi2_getStringStatus(fmi2Component *component,
     return fmi2Error;
 }
 
-const char* STDCALL placeholder_fmi3GetVersion() {
+const char* STDCALL placeholder_fmi3GetVersion(void) {
     NOT_IMPLEMENTED(fmi3GetVersion);
     return NULL;
 }

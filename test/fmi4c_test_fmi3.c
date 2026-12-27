@@ -11,11 +11,11 @@ void loggerFmi3(fmi3InstanceEnvironment instanceEnvironment,
     UNUSED(instanceEnvironment)
     UNUSED(category)
 
-    if(status == fmi3OK && logLevel < 4 ||
-        status == fmi3Warning && logLevel < 3 ||
-        status == fmi3Discard && logLevel < 3 ||
-        status == fmi3Error && logLevel < 2 ||
-        status == fmi3Fatal && logLevel < 1) {
+    if((status == fmi3OK && logLevel < 4) ||
+        (status == fmi3Warning && logLevel < 3) ||
+        (status == fmi3Discard && logLevel < 3) ||
+        (status == fmi3Error && logLevel < 2) ||
+        (status == fmi3Fatal && logLevel < 1)) {
         return;
     }
 
@@ -116,7 +116,7 @@ int testFMI3CS(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
     while(time <= stopTime) {
 
         //Interpolate inputs from CSV file
-        for(int i=1; i<nInterpolators; ++i) {
+        for(size_t i=1; i<nInterpolators; ++i) {
             fmi3VariableHandle *var = fmi3_getVariableByName(fmu, interpolationData[i].name);
             fmi3Float64 value = interpolate(&interpolationData[0], &interpolationData[i], time, dataSize);
             fmi3ValueReference vr = fmi3_getVariableValueReference(var);
@@ -226,8 +226,6 @@ int testFMI3ME(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
     fmi3Boolean valuesOfContinuousStatesChanged;
     fmi3Boolean nextEventTimeDefined = fmi3False;
     fmi3Float64 nextEventTime;
-    fmi3Boolean timeEvent;
-    fmi3Boolean stateEvent = fmi3False;
     fmi3Boolean stepEvent = fmi3False;
     fmi3Int32* rootsFound;
 
@@ -249,7 +247,7 @@ int testFMI3ME(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
     eventIndicatorsPrev = malloc(nEventIndicators*sizeof(fmi3Float64));
     rootsFound = malloc(nEventIndicators*sizeof(fmi3Int32));
 
-    for(int i=0; i<nEventIndicators; ++i) {
+    for(size_t i=0; i<nEventIndicators; ++i) {
         eventIndicatorsPrev[i] = 0;
         rootsFound[i] = 0;
     }
@@ -311,7 +309,7 @@ int testFMI3ME(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
         fmi3_setTime(instance, time);
 
         //Interpolate inputs from CSV file
-        for(int i=1; i<nInterpolators; ++i) {
+        for(size_t i=1; i<nInterpolators; ++i) {
             fmi3VariableHandle *var = fmi3_getVariableByName(fmu, interpolationData[i].name);
             if(var == NULL) {
                 printf("Variable in input file does not exist in FMU: %s\n", interpolationData[i].name);
@@ -338,8 +336,6 @@ int testFMI3ME(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
         // get event indicators at t = time
         fmi3_getEventIndicators(instance, eventIndicators, nEventIndicators);
 
-        stateEvent = fmi3False;
-
         for (size_t i = 0; i < nEventIndicators; ++i) {
 
             // check for zero crossings
@@ -351,8 +347,6 @@ int testFMI3ME(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
             } else {
                 rootsFound[i] = 0;
             }
-
-            stateEvent |= rootsFound[i];
 
             eventIndicatorsPrev[i] = eventIndicators[i];
         }
@@ -393,7 +387,7 @@ int testFMI3ME(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
 int testFMI3(fmuHandle *fmu, bool forceModelExchange, bool forceCosimulation, bool overrideStopTime, double stopTimeOverride, bool overrideTimeStep, double timeStepOverride)
 {
     //Loop through variables in FMU
-    for(size_t i=0; i<fmi3_getNumberOfVariables(fmu); ++i)
+    for(int i=0; i<fmi3_getNumberOfVariables(fmu); ++i)
     {
         fmi3VariableHandle* var = fmi3_getVariableByIndex(fmu, i+1);
         fmi3Causality causality = fmi3_getVariableCausality(var);

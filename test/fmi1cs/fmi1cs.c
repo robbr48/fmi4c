@@ -21,11 +21,11 @@ typedef struct {
 } fmuContext;
 
 
-DllExport const char* fmiGetTypesPlatform() {
+DllExport const char* fmiGetTypesPlatform(void) {
     return fmiPlatform;
 }
 
-DllExport const char* fmiGetVersion() {
+DllExport const char* fmiGetVersion(void) {
     return fmiVersion;
 }
 
@@ -184,6 +184,11 @@ DllExport fmiStatus fmiSetRealInputDerivatives(fmiComponent c,
                                                size_t nvr,
                                                const  fmiInteger order[],
                                                const  fmiReal value[]) {
+    UNUSED(c);
+    UNUSED(vr);
+    UNUSED(nvr);
+    UNUSED(order);
+    UNUSED(value);
     return fmiError;
 }
 
@@ -192,6 +197,11 @@ DllExport fmiStatus fmiGetRealOutputDerivatives(fmiComponent c,
                                                 size_t  nvr,
                                                 const   fmiInteger order[],
                                                 fmiReal value[]) {
+    UNUSED(c);
+    UNUSED(vr);
+    UNUSED(nvr);
+    UNUSED(order);
+    UNUSED(value);
     return fmiError;
 }
 

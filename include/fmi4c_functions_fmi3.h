@@ -25,11 +25,11 @@ typedef void (*fmi3IntermediateUpdateCallback)(fmi3InstanceEnvironment instanceE
                                                fmi3Boolean* earlyReturnRequested,
                                                fmi3Float64* earlyReturnTime);
 
-typedef void (*fmi3CallbackLockPreemption)();
-typedef void (*fmi3CallbackUnlockPreemption)();
+typedef void (*fmi3CallbackLockPreemption)(void);
+typedef void (*fmi3CallbackUnlockPreemption)(void);
 
 // API functions
-typedef const char* (STDCALL *fmi3GetVersion_t)();
+typedef const char* (STDCALL *fmi3GetVersion_t)(void);
 typedef fmi3Status (STDCALL *fmi3SetDebugLogging_t)(fmi3Component*, fmi3Boolean, size_t, const fmi3String[]);
 typedef fmi3Component *(STDCALL *fmi3InstantiateModelExchange_t)(fmi3String, fmi3String, fmi3String, fmi3Boolean, fmi3Boolean,
                                                                       fmi3InstanceEnvironment, fmi3LogMessageCallback);

@@ -20,12 +20,6 @@ FILE* outputFile = NULL;
 unsigned int outputRefs[VAR_MAX];
 int logLevel = 0;
 
-//Default experiment settings (may be overwritten by default experiment in FMU)
-static double startTime = 0;
-static double stepSize = 0.001;
-static double stopTime = 1;
-static double tolerance = 0;
-
 const char* outputCsvPath = NULL;
 size_t nInterpolators = 0;
 namedData interpolationData[20];
@@ -48,7 +42,7 @@ double interpolate(namedData *timeData, namedData *data, double time, size_t nDa
 }
 
 
-void printUsage() {
+void printUsage(void) {
     printf("Usage: fmi4ctest <options> <fmu_file(s)>\n");
     printf("Options:                 Meaning:\n");
     printf("-i, --input              Path to input CSV file\n");

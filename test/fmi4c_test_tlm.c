@@ -205,7 +205,7 @@ int testFMI3TLM(fmuHandle *fmua, fmuHandle *fmub, bool overrideStopTime, double 
     fmi3Float64 tcur = 0;       //Current simulation time
     fmi3Float64 tstop = 2;      //Simulation stop time
     if(overrideStopTime) {
-        tstop = overrideStopTime;
+        tstop = stopTimeOverride;
     }
     fmi3Float64 tstep = 0.001;  //Simulation time step
     if(overrideTimeStep) {

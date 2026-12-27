@@ -272,7 +272,7 @@ fmi2Status fmi2GetDerivatives(fmi2Component c, fmi2Real derivatives[], size_t nx
 
 fmi2Status fmi2GetEventIndicators(fmi2Component c, fmi2Real eventIndicators[], size_t ni)
 {
-    fmuContext *fmu = (fmuContext *)c;
+    UNUSED(c);
     if(ni > 0) {
         // Not sure what to set here, but setting 0 to prevent use of uninitialized memory warning in valgrind
         eventIndicators[0] = 0;

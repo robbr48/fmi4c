@@ -18,12 +18,12 @@ void loggerFmi2(fmi2ComponentEnvironment componentEnvironment,
     UNUSED(category)
 
 
-    if(status == fmi2OK && logLevel < 4 ||
-        status == fmi2Pending && logLevel < 4 ||
-        status == fmi2Warning && logLevel < 3 ||
-        status == fmi2Discard && logLevel < 3 ||
-        status == fmi2Error && logLevel < 2 ||
-        status == fmi2Fatal && logLevel < 1) {
+    if((status == fmi2OK && logLevel < 4) ||
+        (status == fmi2Pending && logLevel < 4) ||
+        (status == fmi2Warning && logLevel < 3) ||
+        (status == fmi2Discard && logLevel < 3) ||
+        (status == fmi2Error && logLevel < 2) ||
+        (status == fmi2Fatal && logLevel < 1)) {
         return;
     }
 
@@ -159,7 +159,7 @@ int testFMI2ME(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
         }
 
         //Interpolate inputs from CSV file
-        for(int i=1; i<nInterpolators; ++i) {
+        for(size_t i=1; i<nInterpolators; ++i) {
             fmi2VariableHandle *var = fmi2_getVariableByName(fmu, interpolationData[i].name);
             if(var == NULL) {
                 printf("Variable in input file does not exist in FMU: %s\n", interpolationData[i].name);
@@ -369,7 +369,7 @@ int testFMI2CS(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
     while(time <= stopTime) {
 
         //Interpolate inputs from CSV file
-        for(int i=1; i<nInterpolators; ++i) {
+        for(size_t i=1; i<nInterpolators; ++i) {
             fmi2VariableHandle *var = fmi2_getVariableByName(fmu, interpolationData[i].name);
             if(var == NULL) {
                 printf("Variable in input file does not exist in FMU: %s\n", interpolationData[i].name);
@@ -415,7 +415,7 @@ int testFMI2CS(fmuHandle *fmu, bool overrideStopTime, double stopTimeOverride, b
 int testFMI2(fmuHandle *fmu, bool forceModelExchange, bool forceCosimulation, bool overrideStopTime, double stopTimeOverride, bool overrideTimeStep, double timeStepOverride)
 {
     //Loop through variables in FMU
-    for(size_t i=0; i<fmi2_getNumberOfVariables(fmu); ++i)
+    for(int i=0; i<fmi2_getNumberOfVariables(fmu); ++i)
     {
         fmi2VariableHandle* var = fmi2_getVariableByIndex(fmu, i+1);
         fmi2Causality causality = fmi2_getVariableCausality(var);

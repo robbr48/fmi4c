@@ -47,8 +47,8 @@ typedef struct {
 } fmi1EventInfo;
 
 // API functions
-typedef const char* (STDCALL *fmiGetTypesPlatform_t)();
-typedef const char* (STDCALL *fmiGetVersion_t)();
+typedef const char* (STDCALL *fmiGetTypesPlatform_t)(void);
+typedef const char* (STDCALL *fmiGetVersion_t)(void);
 typedef fmi1Status (STDCALL *fmiSetDebugLogging_t)(fmi1Component*,fmi1Boolean);
 typedef fmi1Status (STDCALL *fmiGetReal_t)(fmi1Component*,const fmi1ValueReference[], size_t, fmi1Real[]);
 typedef fmi1Status (STDCALL *fmiGetInteger_t)(fmi1Component*,const fmi1ValueReference[], size_t, fmi1Integer[]);
@@ -75,7 +75,7 @@ typedef fmi1Status (STDCALL *fmiGetRealStatus_t)(fmi1Component*, const fmi1Statu
 typedef fmi1Status (STDCALL *fmiGetIntegerStatus_t)(fmi1Component*, const fmi1StatusKind, fmi1Integer*);
 typedef fmi1Status (STDCALL *fmiGetBooleanStatus_t)(fmi1Component*, const fmi1StatusKind, fmi1Boolean*);
 typedef fmi1Status (STDCALL *fmiGetStringStatus_t)(fmi1Component*, const fmi1StatusKind, fmi1String*);
-typedef const char* (STDCALL *fmiGetModelTypesPlatform_t)();
+typedef const char* (STDCALL *fmiGetModelTypesPlatform_t)(void);
 typedef fmi1InstanceHandle *(STDCALL *fmiInstantiateModel_t)(fmi1String, fmi1String,
                                                           fmi1CallbackFunctionsModelExchange, fmi1Boolean);
 typedef void (STDCALL *fmiFreeModelInstance_t)(fmi1Component*);
